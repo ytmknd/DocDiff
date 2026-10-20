@@ -2,6 +2,9 @@
 
 A browser-only web app that shows the differences between two Excel, Word or PDF files. Files are processed entirely in your browser and are never uploaded (the page's CSP `connect-src 'self'` also blocks external requests).
 
+- **Live demo (GitHub Pages):** https://ytmknd.github.io/DocDiff/
+- **Source:** https://github.com/ytmknd/DocDiff
+
 The UI is localized: Japanese when the browser language is Japanese, English otherwise.
 
 ## Usage
