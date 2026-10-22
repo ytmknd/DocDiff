@@ -11,6 +11,7 @@ export function detectKind(name) {
 }
 
 const MAX_CELLS = 5_000_000;
+const MAX_FILE_BYTES = 50 * 1048576;
 
 // ---- Excel: { sheets: [{ name, rows: [[{v, f}]] }] } ----
 export function extractExcel(buf) {
@@ -139,6 +140,7 @@ export async function extractPdf(buf) {
 export async function extract(file) {
   const kind = detectKind(file.name);
   if (!kind) throw new Error(t('unsupported'));
+  if (file.size > MAX_FILE_BYTES) throw new Error(t('fileTooBig', { mb: MAX_FILE_BYTES / 1048576 }));
   const buf = await file.arrayBuffer();
   if (kind === 'excel') return extractExcel(buf);
   if (kind === 'word') return extractWord(buf);

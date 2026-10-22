@@ -26,4 +26,10 @@ npm start       # http://127.0.0.1:8080/
 - Images, formatting and text in scanned PDFs are not compared.
 - A column insertion in Excel is shown as per-cell differences within rows.
 - The legacy `.doc` format is not supported.
-- Excel parsing uses SheetJS 0.18.5 (the latest on npm), which has known vulnerability reports; be careful with untrusted files.
+- Files over 50 MB are rejected, as are Excel sheets over 5 million cells.
+
+## Security
+- Excel parsing uses the official SheetJS build 0.20.3, installed from `cdn.sheetjs.com` (the npm registry copy, 0.18.5, is outdated and has known vulnerabilities). The tarball's integrity hash is pinned in `package-lock.json`, so `npm ci` fails if it changes.
+- The page's CSP blocks all external requests, so a malicious file cannot exfiltrate data.
+- `npm audit` still reports advisories for `sprintf-js` via `mammoth`; they affect its command-line argument parsing, which is not part of the browser bundle.
+- To upgrade SheetJS, check https://cdn.sheetjs.com for the newest version and run `npm i https://cdn.sheetjs.com/xlsx-<version>/xlsx-<version>.tgz`.
